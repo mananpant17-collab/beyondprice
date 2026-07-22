@@ -1,0 +1,12 @@
+{
+  "name": "beyond-price",
+  "version": "1.0.0",
+  "description": "Monte Carlo DCF valuator, reverse DCF, comps, LBO, and research tools",
+  "private": true,
+  "scripts": {
+    "dev": "npx serve . -p 3000",
+    "start": "npx serve . -p 3000"
+  },
+  "keywords": ["dcf", "valuation", "finance", "monte-carlo"],
+  "license": "MIT"
+}

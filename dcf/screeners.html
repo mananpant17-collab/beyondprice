@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Screeners — Beyond Price</title>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600&family=Inter:wght@400;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/main.css">
+</head>
+<body>
+<header class="topbar" id="site-header"></header>
+<main>
+  <div class="wrap page-hero">
+    <div class="eyebrow">screeners</div>
+    <h1 class="page-title">Factor screens on demo universe</h1>
+    <p class="page-sub">Filter by P/E, FCF yield, and revenue growth. Production: connect FMP screener or your own database.</p>
+  </div>
+  <div class="wrap">
+    <div class="panel">
+      <div class="row2">
+        <div class="field"><label>Max P/E</label><input type="number" id="scr_pe" value="30"></div>
+        <div class="field"><label>Min FCF yield (%)</label><input type="number" id="scr_fcf" value="2.5"></div>
+      </div>
+      <div class="row2">
+        <div class="field"><label>Min rev growth (%)</label><input type="number" id="scr_growth" value="5"></div>
+        <div class="field"><label>Sector</label>
+          <select id="scr_sector">
+            <option value="all">All</option>
+            <option value="Tech">Tech</option>
+            <option value="IT Services">IT Services</option>
+            <option value="Financials">Financials</option>
+            <option value="Consumer">Consumer</option>
+          </select>
+        </div>
+      </div>
+      <button class="btn btn-accent" type="button" id="btnScreen">Run screen</button>
+    </div>
+    <div class="table-wrap" style="margin-top:20px;">
+      <table class="data-table">
+        <thead><tr><th>Ticker</th><th>Sector</th><th>P/E</th><th>FCF yield</th><th>Rev growth</th><th>Mkt cap</th></tr></thead>
+        <tbody id="scrBody"><tr><td colspan="6">Set filters and run screen</td></tr></tbody>
+      </table>
+    </div>
+  </div>
+</main>
+<footer id="site-footer"></footer>
+<div class="toast" id="toast"></div>
+<script type="module" src="js/pages/screeners.js"></script>
+</body>
+</html>

@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Earnings — Beyond Price</title>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600&family=Inter:wght@400;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/main.css">
+</head>
+<body>
+<header class="topbar" id="site-header"></header>
+<main>
+  <div class="wrap page-hero">
+    <div class="eyebrow">earnings analysis</div>
+    <h1 class="page-title">Beat / miss framework</h1>
+    <p class="page-sub">Compare estimates vs actuals and guidance tone. Demo data — wire FMP or Finnhub earnings endpoints for live results.</p>
+  </div>
+  <div class="wrap">
+    <input type="text" class="pm-search" id="earnSearch" placeholder="Filter by ticker…" style="margin-bottom:16px;">
+    <div class="table-wrap">
+      <table class="data-table">
+        <thead><tr><th>Ticker</th><th>Quarter</th><th>EPS est</th><th>EPS act</th><th>Rev est</th><th>Rev act</th><th>Guidance</th></tr></thead>
+        <tbody id="earnBody"></tbody>
+      </table>
+    </div>
+  </div>
+</main>
+<footer id="site-footer"></footer>
+<script type="module" src="js/pages/earnings.js"></script>
+</body>
+</html>

@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Beyond Price</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,400;9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/main.css">
+</head>
+<body>
+<header class="topbar" id="site-header"></header>
+<main>
+  <div class="wrap hero">
+    <div class="eyebrow">valuation workspace</div>
+    <h1>See what price is <em>actually</em> assuming.</h1>
+    <p class="sub">Beyond Price is a multi-tool valuation lab — Monte Carlo DCF, reverse DCF, comps, LBOs, screeners, and AI research. Stress-test assumptions on real tickers, case studies, or your own Google Sheet.</p>
+    <div class="hero-cta">
+      <a class="btn btn-primary" href="valuator.html">Build a valuation →</a>
+      <a class="btn btn-ghost" href="#how-it-works">See how it works</a>
+    </div>
+  </div>
+
+  <div class="ticker">
+    <div class="ticker-track" id="tickerTrack"></div>
+  </div>
+
+  <div class="wrap section" id="how-it-works">
+    <div class="section-head">
+      <div class="eyebrow">the method</div>
+      <h2>Three steps. Zero fragile point estimates.</h2>
+    </div>
+    <div class="steps">
+      <div class="step"><div class="num">01</div><h3>Set your assumptions</h3><p>Revenue, growth, margins, WACC — or import from a public Google Sheet for any company, real or fictional.</p></div>
+      <div class="step"><div class="num">02</div><h3>Run 10,000 simulations</h3><p>Monte Carlo shakes each assumption across realistic ranges so you see a distribution, not one brittle number.</p></div>
+      <div class="step"><div class="num">03</div><h3>Get bull / base / bear</h3><p>Compare to price, export .xlsx, reverse-engineer implied growth, or run comps and LBO sanity checks.</p></div>
+    </div>
+  </div>
+
+  <div class="wrap section" style="padding-top:0;">
+    <div class="about-block">
+      <div>
+        <div class="eyebrow" style="color:#B08A2E;">what Beyond Price does</div>
+        <h2>A valuation desk in the browser — DCF, comps, precedent deals, LBOs, earnings, and screeners in one place.</h2>
+        <p>Most tools give you a ratio and call it cheap. Beyond Price builds the full cash-flow model, runs Monte Carlo, lets you reverse the price into implied growth, and layers comps / LBO / AI research on top. Use listed tickers, private-market watchlists, or fictional case-study companies for class projects.</p>
+        <p style="font-weight:600;color:var(--ink);">Not financial advice. Assumptions you can stress-test — not price tags you inherit.</p>
+      </div>
+      <div class="stamp"><span>PRICE<br>≠ PROOF</span></div>
+    </div>
+  </div>
+
+  <div class="wrap section">
+    <div class="section-head">
+      <div class="eyebrow">what's inside</div>
+      <h2>Everything you need to check a price tag.</h2>
+    </div>
+    <div class="feat-grid">
+      <div class="feat-card"><span class="ic">🎲</span><h3>Monte Carlo DCF</h3><p>10,000-run simulation with interactive Chart.js distribution. Metrics on top, graph below.</p><a href="valuator.html">Open valuator →</a></div>
+      <div class="feat-card"><span class="ic">↩️</span><h3>Reverse DCF</h3><p>What growth, margin, or WACC does today's price already require?</p><a href="reverse.html">Reverse engineer →</a></div>
+      <div class="feat-card"><span class="ic">📊</span><h3>Comps & precedent</h3><p>Trading multiples and deal comps with implied valuation ranges.</p><a href="comps.html">Run comps →</a></div>
+      <div class="feat-card"><span class="ic">🏗️</span><h3>LBO model</h3><p>Entry / exit multiples, debt paydown, MOIC and IRR.</p><a href="lbo.html">Model LBO →</a></div>
+      <div class="feat-card"><span class="ic">📈</span><h3>Earnings & screeners</h3><p>Beat/miss framework and factor screeners (demo dataset).</p><a href="earnings.html">Earnings →</a></div>
+      <div class="feat-card"><span class="ic">🧠</span><h3>AI research</h3><p>Free local analysis out of the box; optional Gemini / Groq keys.</p><a href="research.html">AI research →</a></div>
+      <div class="feat-card"><span class="ic">🏦</span><h3>Private markets</h3><p>20+ companies across AI, fintech, India, defense, healthtech, and more.</p><a href="private.html">Private markets →</a></div>
+      <div class="feat-card"><span class="ic">📤</span><h3>Excel export</h3><p>Modern .xlsx (Office Open XML) with assumptions + all 10,000 runs.</p><a href="valuator.html">Export from valuator →</a></div>
+      <div class="feat-card"><span class="ic">📑</span><h3>Google Sheets import</h3><p>Paste a public sheet URL to value any company — even fictional case studies.</p><a href="settings.html">Setup →</a></div>
+    </div>
+  </div>
+
+  <div class="wrap section" style="padding-top:0;">
+    <div class="panel">
+      <h3 class="panel-title">Running this as a live app</h3>
+      <p class="panel-sub">This repo is static HTML + ES modules — no build step required.</p>
+      <p style="font-size:14px;">For production: host on Vercel/Netlify/Cloudflare Pages, add a tiny backend proxy for market data (FMP, Finnhub, or Alpha Vantage free tiers), store API keys server-side, and wire Google Sheets OAuth if you need private sheets. Indian broker apps (Zerodha, Groww, INDmoney) don't offer free valuation APIs — use their news for context only; fundamentals come from FMP, SEC EDGAR, or NSE/BSE filings via a backend scraper you control.</p>
+    </div>
+  </div>
+</main>
+<footer id="site-footer"></footer>
+<script type="module">
+  import { initLayout } from './js/layout.js';
+  initLayout('index');
+  const tickerData = [
+    { t: 'NVDA', v: 'fairly valued', dir: 'flat' },
+    { t: 'TSLA', v: '22% above base', dir: 'down' },
+    { t: 'RELIANCE', v: '8% below base', dir: 'up' },
+    { t: 'MSFT', v: 'fairly valued', dir: 'flat' },
+    { t: 'TCS', v: '11% below base', dir: 'up' },
+  ];
+  document.getElementById('tickerTrack').innerHTML = [...tickerData, ...tickerData]
+    .map(d => {
+      const cls = d.dir === 'up' ? 'up' : d.dir === 'down' ? 'down' : '';
+      const arrow = d.dir === 'up' ? '▲' : d.dir === 'down' ? '▼' : '•';
+      return `<span class="ticker-item"><b>${d.t}</b><span class="${cls}">${arrow} ${d.v}</span></span>`;
+    }).join('');
+</script>
+</body>
+</html>

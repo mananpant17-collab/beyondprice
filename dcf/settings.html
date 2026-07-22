@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Settings — Beyond Price</title>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600&family=Inter:wght@400;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/main.css">
+</head>
+<body>
+<header class="topbar" id="site-header"></header>
+<main>
+  <div class="wrap page-hero">
+    <div class="eyebrow">settings</div>
+    <h1 class="page-title">API keys & Google Sheets</h1>
+    <p class="page-sub">Keys are stored only in your browser. For production, move them to a backend proxy.</p>
+  </div>
+  <div class="wrap">
+    <div class="panel">
+      <h3 class="panel-title">Market data (free tiers)</h3>
+      <div class="field"><label>Financial Modeling Prep API key</label><input type="password" id="fmpKey" placeholder="Free at financialmodelingprep.com"></div>
+      <div class="field"><label>Finnhub API key</label><input type="password" id="finnhubKey" placeholder="Free at finnhub.io"></div>
+    </div>
+    <div class="panel">
+      <h3 class="panel-title">AI (free tiers)</h3>
+      <div class="field"><label>Google Gemini API key</label><input type="password" id="geminiKey" placeholder="aistudio.google.com"></div>
+      <div class="field"><label>Groq API key</label><input type="password" id="groqKey" placeholder="console.groq.com"></div>
+    </div>
+    <div class="panel">
+      <h3 class="panel-title">Google Sheets template</h3>
+      <p class="panel-sub">Make sheet public (Anyone with link → Viewer). Row 1 headers: revenue, net debt, shares, price, years, growth y1, terminal growth, fcf margin today, fcf margin target, wacc</p>
+      <div class="field"><label>Default sheet URL (optional)</label><input type="url" id="defaultSheet" placeholder="https://docs.google.com/spreadsheets/d/..."></div>
+    </div>
+    <button class="btn btn-accent" type="button" id="btnSaveSettings">Save settings</button>
+    <div class="panel" style="margin-top:20px;">
+      <h3 class="panel-title">Free data API reference</h3>
+      <ul id="apiList" style="font-size:14px;color:var(--text-dim);line-height:1.8;"></ul>
+    </div>
+  </div>
+</main>
+<footer id="site-footer"></footer>
+<div class="toast" id="toast"></div>
+<script type="module" src="js/pages/settings.js"></script>
+</body>
+</html>

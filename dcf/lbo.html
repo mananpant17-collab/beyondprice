@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LBO — Beyond Price</title>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600&family=Inter:wght@400;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/main.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+</head>
+<body>
+<header class="topbar" id="site-header"></header>
+<main>
+  <div class="wrap page-hero">
+    <div class="eyebrow">lbo model</div>
+    <h1 class="page-title">Leveraged buyout returns</h1>
+    <p class="page-sub">Entry/exit multiples, debt paydown schedule, MOIC and IRR with interactive debt chart.</p>
+  </div>
+  <div class="wrap">
+    <div class="panel">
+      <div class="row3">
+        <div class="field"><label>EBITDA ($M)</label><input type="number" id="lbo_ebitda" value="200"></div>
+        <div class="field"><label>EBITDA growth (%)</label><input type="number" id="lbo_growth" value="8"></div>
+        <div class="field"><label>Hold period (years)</label><input type="number" id="lbo_years" value="5"></div>
+      </div>
+      <div class="row3">
+        <div class="field"><label>Entry EV/EBITDA</label><input type="number" id="lbo_entry" value="10"></div>
+        <div class="field"><label>Exit EV/EBITDA</label><input type="number" id="lbo_exit" value="11"></div>
+        <div class="field"><label>Debt % of EV</label><input type="number" id="lbo_debt" value="60"></div>
+      </div>
+      <div class="field"><label>Interest rate (%)</label><input type="number" step="0.1" id="lbo_rate" value="7"></div>
+      <button class="btn btn-accent" type="button" id="btnLbo">Run LBO</button>
+    </div>
+    <div id="lboResults" class="hidden" style="margin-top:20px;">
+      <div class="row3">
+        <div class="stat-box"><div class="k">MOIC</div><div class="v" id="lbo_moic">—</div></div>
+        <div class="stat-box"><div class="k">IRR</div><div class="v" id="lbo_irr">—</div></div>
+        <div class="stat-box"><div class="k">Equity in</div><div class="v" id="lbo_equity">—</div></div>
+      </div>
+      <p style="margin:12px 0;font-size:13px;">Exit equity: <b id="lbo_exitEq">—</b></p>
+      <div class="table-wrap"><table class="data-table"><thead><tr><th>Year</th><th>EBITDA</th><th>FCF</th><th>Debt</th></tr></thead><tbody id="lboBody"></tbody></table></div>
+    </div>
+    <div id="lboChartWrap" class="hidden chart-panel" style="margin-top:20px;">
+      <div class="chart-canvas-wrap"><canvas id="lboChart"></canvas></div>
+    </div>
+  </div>
+</main>
+<footer id="site-footer"></footer>
+<div class="toast" id="toast"></div>
+<script type="module" src="js/pages/lbo.js"></script>
+</body>
+</html>

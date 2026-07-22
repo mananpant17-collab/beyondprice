@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Precedent Transactions — Beyond Price</title>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600&family=Inter:wght@400;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/main.css">
+</head>
+<body>
+<header class="topbar" id="site-header"></header>
+<main>
+  <div class="wrap page-hero">
+    <div class="eyebrow">precedent transactions</div>
+    <h1 class="page-title">What buyers actually paid</h1>
+    <p class="page-sub">Deal comps with EV/Revenue and takeover premiums — illustrative dataset for case studies.</p>
+  </div>
+  <div class="wrap">
+    <div class="panel">
+      <div class="row2">
+        <div class="field"><label>Target revenue ($M)</label><input type="number" id="pt_rev" value="500"></div>
+        <div class="field"><label>Sector filter</label>
+          <select id="pt_sector">
+            <option value="all">All sectors</option>
+            <option value="SaaS">SaaS</option>
+            <option value="Fintech">Fintech</option>
+            <option value="Healthtech">Healthtech</option>
+            <option value="Mobility">Mobility</option>
+          </select>
+        </div>
+      </div>
+      <button class="btn btn-accent" type="button" id="btnPt">Apply median deal multiple</button>
+    </div>
+    <div id="ptResults" class="hidden" style="margin-top:20px;">
+      <div class="row2">
+        <div class="stat-box"><div class="k">Implied EV</div><div class="v" id="pt_implied">—</div></div>
+        <div class="stat-box"><div class="k">Median multiple</div><div class="v" id="pt_median">—</div></div>
+      </div>
+      <div class="table-wrap" style="margin-top:16px;">
+        <table class="data-table">
+          <thead><tr><th>Target</th><th>Acquirer</th><th>Date</th><th>EV</th><th>EV/Rev</th><th>Premium</th></tr></thead>
+          <tbody id="ptBody"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</main>
+<footer id="site-footer"></footer>
+<div class="toast" id="toast"></div>
+<script type="module" src="js/pages/precedent.js"></script>
+</body>
+</html>

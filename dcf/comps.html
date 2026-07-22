@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Comps — Beyond Price</title>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600&family=Inter:wght@400;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/main.css">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+</head>
+<body>
+<header class="topbar" id="site-header"></header>
+<main>
+  <div class="wrap page-hero">
+    <div class="eyebrow">trading comps</div>
+    <h1 class="page-title">Relative valuation from peer multiples</h1>
+    <p class="page-sub">EV/EBITDA, EV/Revenue, and P/E medians applied to your target. Add peer tickers below and an FMP key in Settings for live comps — otherwise it runs on a built-in demo peer set.</p>
+  </div>
+  <div class="wrap">
+    <div class="panel">
+      <h3 class="panel-title">Target company</h3>
+      <div class="row3">
+        <div class="field"><label>Name</label><input type="text" id="target_name" value="Acme Industries"></div>
+        <div class="field"><label>Revenue ($M)</label><input type="number" id="target_rev" value="5000"></div>
+        <div class="field"><label>EBITDA ($M)</label><input type="number" id="target_ebitda" value="900"></div>
+      </div>
+      <div class="field"><label>Net income ($M)</label><input type="number" id="target_ni" value="620"></div>
+      <div class="divider"></div>
+      <div class="subgroup-title">Peer set</div>
+      <div class="field">
+        <label>Peer tickers <span style="font-weight:400;">(comma-separated, optional — up to 8)</span></label>
+        <input type="text" id="peer_tickers" placeholder="e.g. AAPL, MSFT, GOOGL, AMZN">
+      </div>
+      <button class="btn btn-accent" type="button" id="btnRunComps">Calculate implied value</button>
+      <button class="btn btn-ghost btn-sm" type="button" id="btnExportComps" style="margin-left:8px;" disabled>Export .xlsx</button>
+    </div>
+    <div id="compsResults" class="hidden">
+      <p style="font-size:12px;color:var(--text-faint);margin:18px 0 0;" id="compsSource"></p>
+      <div class="row3" style="margin:12px 0 20px;">
+        <div class="stat-box"><div class="k">Implied EV (EV/EBITDA)</div><div class="v" id="impliedEvEbitda">—</div></div>
+        <div class="stat-box"><div class="k">Implied EV (EV/Rev)</div><div class="v" id="impliedEvRev">—</div></div>
+        <div class="stat-box"><div class="k">Implied mkt cap (P/E)</div><div class="v" id="impliedPe">—</div></div>
+      </div>
+      <p style="font-size:13px;margin-bottom:12px;">Median peer EV/EBITDA: <b id="medEvEbitda">—</b></p>
+      <div class="table-wrap">
+        <table class="data-table">
+          <thead><tr><th>Peer</th><th>Ticker</th><th>EV</th><th>EV/EBITDA</th><th>EV/Rev</th><th>P/E</th></tr></thead>
+          <tbody id="compsBody"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</main>
+<footer id="site-footer"></footer>
+<div class="toast" id="toast"></div>
+<script type="module" src="js/pages/comps.js"></script>
+</body>
+</html>

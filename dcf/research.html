@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI Research — Beyond Price</title>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600&family=Inter:wght@400;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/main.css">
+</head>
+<body>
+<header class="topbar" id="site-header"></header>
+<main>
+  <div class="wrap page-hero">
+    <div class="eyebrow">ai research</div>
+    <h1 class="page-title">Model-linked research briefs</h1>
+    <p class="page-sub">Free local analysis always works. Add a Gemini or Groq API key in Settings for richer natural-language output at zero marginal cost on free tiers.</p>
+  </div>
+  <div class="wrap">
+    <div class="info-callout"><b>Free AI path:</b> (1) Local rules engine — no key needed. (2) Google Gemini free tier — generous daily quota. (3) Groq — fast free inference for Llama models. Keys stay in your browser localStorage only.</div>
+    <div class="panel">
+      <div class="field"><label>Research topic / company</label><input type="text" id="researchTopic" placeholder="e.g. TCS margin outlook, NovaTech case study"></div>
+      <button class="btn btn-accent" type="button" id="btnResearch">Generate research brief</button>
+    </div>
+    <div id="researchBody" style="margin-top:20px;"></div>
+  </div>
+</main>
+<footer id="site-footer"></footer>
+<div class="toast" id="toast"></div>
+<script type="module" src="js/pages/research.js"></script>
+</body>
+</html>

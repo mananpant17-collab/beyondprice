@@ -1,0 +1,23 @@
+[
+  {"name": "Apple Inc.", "ticker": "AAPL", "currency": "USD", "symbol": "$", "exchange": "NASDAQ", "sector": "Technology"},
+  {"name": "Microsoft Corporation", "ticker": "MSFT", "currency": "USD", "symbol": "$", "exchange": "NASDAQ", "sector": "Technology"},
+  {"name": "NVIDIA Corporation", "ticker": "NVDA", "currency": "USD", "symbol": "$", "exchange": "NASDAQ", "sector": "Technology"},
+  {"name": "Amazon.com Inc.", "ticker": "AMZN", "currency": "USD", "symbol": "$", "exchange": "NASDAQ", "sector": "Consumer"},
+  {"name": "Alphabet Inc.", "ticker": "GOOGL", "currency": "USD", "symbol": "$", "exchange": "NASDAQ", "sector": "Technology"},
+  {"name": "Meta Platforms Inc.", "ticker": "META", "currency": "USD", "symbol": "$", "exchange": "NASDAQ", "sector": "Technology"},
+  {"name": "Tesla Inc.", "ticker": "TSLA", "currency": "USD", "symbol": "$", "exchange": "NASDAQ", "sector": "Automotive"},
+  {"name": "Berkshire Hathaway", "ticker": "BRK.B", "currency": "USD", "symbol": "$", "exchange": "NYSE", "sector": "Financials"},
+  {"name": "JPMorgan Chase", "ticker": "JPM", "currency": "USD", "symbol": "$", "exchange": "NYSE", "sector": "Financials"},
+  {"name": "Visa Inc.", "ticker": "V", "currency": "USD", "symbol": "$", "exchange": "NYSE", "sector": "Financials"},
+  {"name": "Reliance Industries", "ticker": "RELIANCE", "currency": "INR", "symbol": "₹", "exchange": "NSE", "sector": "Energy"},
+  {"name": "Tata Consultancy Services", "ticker": "TCS", "currency": "INR", "symbol": "₹", "exchange": "NSE", "sector": "Technology"},
+  {"name": "Infosys Limited", "ticker": "INFY", "currency": "INR", "symbol": "₹", "exchange": "NSE", "sector": "Technology"},
+  {"name": "HDFC Bank", "ticker": "HDFCBANK", "currency": "INR", "symbol": "₹", "exchange": "NSE", "sector": "Financials"},
+  {"name": "ICICI Bank", "ticker": "ICICIBANK", "currency": "INR", "symbol": "₹", "exchange": "NSE", "sector": "Financials"},
+  {"name": "Bharti Airtel", "ticker": "BHARTIARTL", "currency": "INR", "symbol": "₹", "exchange": "NSE", "sector": "Telecom"},
+  {"name": "Adani Enterprises", "ticker": "ADANIENT", "currency": "INR", "symbol": "₹", "exchange": "NSE", "sector": "Conglomerate"},
+  {"name": "Nestlé India", "ticker": "NESTLEIND", "currency": "INR", "symbol": "₹", "exchange": "NSE", "sector": "Consumer"},
+  {"name": "Acme Industries", "ticker": "ACME", "currency": "USD", "symbol": "$", "exchange": "Fictional", "sector": "Case study", "fictional": true},
+  {"name": "NovaTech Labs", "ticker": "NOVA", "currency": "USD", "symbol": "$", "exchange": "Fictional", "sector": "Case study", "fictional": true},
+  {"name": "GreenGrid Energy", "ticker": "GGRID", "currency": "USD", "symbol": "$", "exchange": "Fictional", "sector": "Case study", "fictional": true}
+]
